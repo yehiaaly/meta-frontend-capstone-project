@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: lemon;
+}
+
+@theme {
+  --font-display: "Markazi Text", serif;
+  --font-body: "Karla", sans-serif;
+
+  --color-primary: #495e57;
+  --color-primary-content: #edefee;
+
+  --color-secondary: #f4ce14;
+  --color-secondary-content: #333333;
+
+  --color-accent: #ee9972;
+  --color-accent-content: #333333;
+
+  --color-neutral: #333333;
+  --color-neutral-content: #edefee;
+
+  --color-base-100: #edefee;
+  --color-base-200: #e0e2e1;
+  --color-base-300: #d1d4d3;
+  --color-base-content: #333333;
+
+  --color-info: #00b5ff;
+  --color-success: #00a96e;
+  --color-warning: #ffbe00;
+  --color-error: #ff5861;
+
+  /* Custom Props requested */
+  --radius-selector: 0.5rem;
+  --radius-field: 1rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+:root {
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+}
