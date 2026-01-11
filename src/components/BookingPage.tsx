@@ -1,5 +1,11 @@
+import BookingForm from "./BookingForm";
+
 const BookingPage = () => {
-  return <div>BookingPage</div>;
+  return (
+    <>
+      <BookingForm />
+    </>
+  );
 };
 
 export default BookingPage;
