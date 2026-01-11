@@ -1,6 +1,6 @@
 import heroImage from "../assets/restauranfood.jpg";
 
-const Header = () => {
+const Hero = () => {
   return (
     <div
       className="hero min-h-screen"
@@ -32,4 +32,4 @@ const Header = () => {
   );
 };
 
-export default Header;
+export default Hero;

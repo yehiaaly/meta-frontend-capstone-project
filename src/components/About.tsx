@@ -1,5 +1,4 @@
 import owners1 from "../assets/Mario and Adrian A.jpg";
-import owners2 from "../assets/Mario and Adrian b.jpg";
 
 import { MdLocalFlorist } from "react-icons/md";
 import { GiCoolSpices } from "react-icons/gi";
