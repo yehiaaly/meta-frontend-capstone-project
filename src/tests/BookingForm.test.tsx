@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import { vi } from "vitest";
-import BookingForm from "../components/BookingForm";
+import BookingForm from "../components/BookingForm/BookingForm";
 
 import { MemoryRouter } from "react-router-dom";
 

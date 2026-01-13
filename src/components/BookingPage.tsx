@@ -1,8 +1,8 @@
-import BookingForm from "./BookingForm";
+import BookingForm from "./BookingForm/BookingForm";
 import restaurant from "../assets/restauranfood.jpg";
 import { useReducer, useState } from "react";
 
-import { updateTimes, initializeTimes } from "./bookingReducer";
+import { updateTimes, initializeTimes } from "./BookingForm/bookingReducer";
 
 const BookingPage = () => {
   const [date, setDate] = useState("");

@@ -1,4 +1,4 @@
-import { fetchAPI } from "../utils/api";
+import { fetchAPI } from "../../utils/api";
 
 export const updateTimes = (
   state: string[],

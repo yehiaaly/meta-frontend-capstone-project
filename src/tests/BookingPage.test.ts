@@ -1,4 +1,7 @@
-import { initializeTimes, updateTimes } from "../components/bookingReducer";
+import {
+  initializeTimes,
+  updateTimes,
+} from "../components/BookingForm/bookingReducer";
 import { fetchAPI } from "../utils/api";
 
 describe("Second Unit Test", () => {

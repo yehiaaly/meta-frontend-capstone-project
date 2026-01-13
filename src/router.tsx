@@ -3,6 +3,7 @@ import AppLayout from "./components/AppLayout";
 import Home from "./components/Home";
 import BookingPage from "./components/BookingPage";
 import ConfirmedBooking from "./components/ConfirmedBooking";
+import MenuPage from "./components/MenuPage";
 
 export const router = createBrowserRouter([
   {
@@ -20,6 +21,10 @@ export const router = createBrowserRouter([
       {
         path: "/booking-confirmation",
         element: <ConfirmedBooking />,
+      },
+      {
+        path: "/menu",
+        element: <MenuPage />,
       },
     ],
   },

@@ -30,14 +30,14 @@ const About = () => {
             </div>
           </div>
 
-          <div>
+          <div className="mt-40 mb-60">
             <h1 className="my-10 text-center text-5xl">Our Philosophy</h1>
             <div className="carousel w-96 md:w-full md:flex-row md:justify-center md:gap-4 md:overflow-visible">
               <div
                 id="item1"
                 className="carousel-item w-full md:w-auto md:flex-1"
               >
-                <div className="card card-border bg-primary flex flex-row items-start p-4 shadow-lg hover:shadow-2xl">
+                <div className="card card-border bg-primary flex flex-row items-start border-none p-4 shadow-lg hover:shadow-2xl">
                   <div className="bg-primary-content shadow-primary-content/50 w-fit rounded-lg p-3 shadow-md">
                     <MdLocalFlorist size={25} className="text-primary" />
                   </div>
@@ -56,7 +56,7 @@ const About = () => {
                 id="item2"
                 className="carousel-item w-full md:w-auto md:flex-1"
               >
-                <div className="card card-border bg-accent flex flex-row items-start p-4 shadow-lg hover:shadow-2xl">
+                <div className="card card-border bg-accent flex flex-row items-start border-none p-4 shadow-lg hover:shadow-2xl">
                   <div className="bg-accent-content shadow-accent-content w-fit rounded-lg p-3 shadow-md">
                     <GiCoolSpices size={25} className="text-accent" />
                   </div>
@@ -75,7 +75,7 @@ const About = () => {
                 id="item3"
                 className="carousel-item w-full md:w-auto md:flex-1"
               >
-                <div className="card card-border bg-secondary flex flex-row items-start p-4 shadow-lg hover:shadow-2xl">
+                <div className="card card-border bg-secondary flex flex-row items-start border-none p-4 shadow-lg hover:shadow-2xl">
                   <div className="bg-secondary-content shadow-accent-content w-fit rounded-lg p-3 shadow-md">
                     <GiCoolSpices size={25} className="text-secondary" />
                   </div>
