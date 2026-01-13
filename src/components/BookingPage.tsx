@@ -1,9 +1,36 @@
 import BookingForm from "./BookingForm";
+import restaurant from "../assets/restauranfood.jpg";
+import { useReducer, useState } from "react";
+
+import { updateTimes, initializeTimes } from "./bookingReducer";
 
 const BookingPage = () => {
+  const [date, setDate] = useState("");
+
+  const [availableTimes, dispatch] = useReducer(
+    updateTimes,
+    [],
+    initializeTimes,
+  );
+
   return (
     <>
-      <BookingForm />
+      <div
+        className="hero outline-primary min-h-screen outline-4"
+        style={{
+          backgroundImage: `url(${restaurant})`,
+        }}
+      >
+        <div className="hero-overlay bg-base-100 lg:bg-primary/50"></div>
+        <div className="hero-content w-full max-w-xl p-8">
+          <BookingForm
+            availableTimes={availableTimes}
+            dispatch={dispatch}
+            date={date}
+            setDate={setDate}
+          />
+        </div>
+      </div>
     </>
   );
 };
