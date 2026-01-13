@@ -121,9 +121,14 @@ const BookingForm = ({
                     aria-describedby="name-error"
                   />
                 </label>
-                <p id="name-error" className="validator-hint px-1 text-xs">
-                  Must be 3 to 30 characters
-                </p>
+                {name.length <= 3 ? (
+                  <p
+                    id="name-error"
+                    className="validator-hint -mt-0.5 px-1 text-xs"
+                  >
+                    Must be 3 to 30 characters
+                  </p>
+                ) : null}
               </div>
 
               {/* Phone */}
@@ -148,14 +153,19 @@ const BookingForm = ({
                     aria-describedby="phone-error"
                   />
                 </label>
-                <p id="phone-error" className="validator-hint px-1 text-xs">
-                  Must be 10 digits
-                </p>
+                {phone.length !== 10 ? (
+                  <p
+                    id="phone-error"
+                    className="validator-hint -mt-0.5 px-1 text-xs"
+                  >
+                    Must be 10 digits
+                  </p>
+                ) : null}
               </div>
             </div>
 
             {/* Email */}
-            <div className="mt-4 flex flex-col gap-1">
+            <div className="mt-2 flex flex-col gap-1">
               <label className="input validator flex w-full items-center gap-2">
                 <MdEmail size={15} aria-hidden="true" />
                 <input

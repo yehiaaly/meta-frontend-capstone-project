@@ -1,0 +1,15 @@
+{
+  "short_name": "Little Lemon",
+  "name": "Little Lemon Restaurant",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#495E57",
+  "background_color": "#ffffff"
+}

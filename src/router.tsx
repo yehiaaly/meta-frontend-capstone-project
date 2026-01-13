@@ -1,9 +1,12 @@
 import { createBrowserRouter } from "react-router-dom";
-import AppLayout from "./components/AppLayout";
-import Home from "./components/Home";
-import BookingPage from "./components/BookingPage";
-import ConfirmedBooking from "./components/ConfirmedBooking";
-import MenuPage from "./components/MenuPage";
+import { lazy, Suspense } from "react";
+import AppLayout from "./components/layout/AppLayout";
+import Loading from "./components/layout/Loading";
+
+const Home = lazy(() => import("./pages/Home"));
+const BookingPage = lazy(() => import("./pages/BookingPage"));
+const ConfirmedBooking = lazy(() => import("./pages/ConfirmedBooking"));
+const MenuPage = lazy(() => import("./pages/MenuPage"));
 
 export const router = createBrowserRouter([
   {
@@ -12,19 +15,35 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <Home />,
+        element: (
+          <Suspense fallback={<Loading />}>
+            <Home />
+          </Suspense>
+        ),
       },
       {
         path: "/booking",
-        element: <BookingPage />,
+        element: (
+          <Suspense fallback={<Loading />}>
+            <BookingPage />
+          </Suspense>
+        ),
       },
       {
         path: "/booking-confirmation",
-        element: <ConfirmedBooking />,
+        element: (
+          <Suspense fallback={<Loading />}>
+            <ConfirmedBooking />
+          </Suspense>
+        ),
       },
       {
         path: "/menu",
-        element: <MenuPage />,
+        element: (
+          <Suspense fallback={<Loading />}>
+            <MenuPage />
+          </Suspense>
+        ),
       },
     ],
   },
