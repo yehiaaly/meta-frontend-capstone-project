@@ -1,7 +1,7 @@
 import { initializeTimes, updateTimes } from "../components/bookingReducer";
 import { fetchAPI } from "../utils/api";
 
-describe("Unit Test 2", () => {
+describe("Second Unit Test", () => {
   test("initializeTimes returns the correct expected value", () => {
     expect(initializeTimes()).toEqual(fetchAPI(new Date()));
   });

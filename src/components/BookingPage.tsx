@@ -22,7 +22,8 @@ const BookingPage = () => {
         }}
       >
         <div className="hero-overlay bg-base-100 lg:bg-primary/50"></div>
-        <div className="hero-content w-full max-w-xl p-8">
+        <div className="hero-content w-full max-w-xl flex-col p-8">
+          <h1 className="sr-only">Reserve a Table</h1>
           <BookingForm
             availableTimes={availableTimes}
             dispatch={dispatch}

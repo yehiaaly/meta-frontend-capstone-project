@@ -45,6 +45,7 @@ const BookingForm = ({
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [timeSelected, setTimeSelected] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const todayStr = getTodayDate();
   const tomorrowStr = getTomorrowDate();
@@ -68,17 +69,26 @@ const BookingForm = ({
     setGuests((prev) => Math.max(prev - 1, 1));
   };
 
+  const handleSubmit = async (e: { preventDefault: () => void }) => {
+    e.preventDefault();
+    setLoading(true);
+
+    await new Promise((res) => setTimeout(res, 1000));
+
+    navigate("/booking-confirmation", {
+      state: { confirmed: true, date, time: timeSelected, guests },
+    });
+  };
+
+  const isValid =
+    name.length >= 3 && phone.length === 10 && timeSelected !== "";
+
   return (
     <>
       <form
         className="card bg-base-300 w-full max-w-4xl p-6 shadow-xl md:p-10"
         aria-labelledby="booking-form-title"
-        onSubmit={(e) => {
-          e.preventDefault();
-          navigate("/booking-confirmation", {
-            state: { confirmed: true, date, time: timeSelected, guests },
-          });
-        }}
+        onSubmit={handleSubmit}
       >
         <h2 id="booking-form-title" className="card-title mb-6 text-4xl">
           Enter Your Details
@@ -87,9 +97,9 @@ const BookingForm = ({
           {/* Section: Personal Information */}
           <fieldset className="m-0 min-w-0 border-none p-0">
             <legend className="sr-only">Personal Information</legend>
-            <h4 className="mb-4 text-2xl font-semibold" aria-hidden="true">
+            <h3 className="mb-4 text-2xl font-semibold" aria-hidden="true">
               Personal Information
-            </h4>
+            </h3>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {/* Name */}
               <div className="flex flex-col gap-1">
@@ -99,11 +109,14 @@ const BookingForm = ({
                     type="text"
                     required
                     placeholder="enter your name"
-                    pattern="[A-Za-z\s]*"
+                    pattern="[a-zA-Z\s]*"
                     minLength={3}
                     maxLength={30}
                     value={name}
-                    onChange={(e) => setName(e.target.value)}
+                    onChange={(e) => {
+                      const onlyLetters = e.target.value.replace(/[0-9]/g, "");
+                      setName(onlyLetters);
+                    }}
                     aria-label="Full Name"
                     aria-describedby="name-error"
                   />
@@ -171,11 +184,11 @@ const BookingForm = ({
             <div className="flex flex-col gap-6">
               {/* Date */}
               <div className="h-full">
-                <h4 className="text-2xl" id="date-label">
+                <h3 className="text-2xl" id="date-label">
                   Date
-                </h4>
-                <p className="mb-2 text-xs text-gray-500" id="date-desc">
-                  <i>Reservations available up to 7 days in advance.</i>
+                </h3>
+                <p className="text-primary mb-2 text-xs italic" id="date-desc">
+                  *Reservations available up to 7 days in advance.
                 </p>
                 <div className="flex gap-2">
                   <button
@@ -243,14 +256,14 @@ const BookingForm = ({
             <div className="flex flex-col gap-6">
               {/* Attendance */}
               <div className="h-full">
-                <h4 className="text-2xl" id="attendance-label">
+                <h3 className="text-2xl" id="attendance-label">
                   Number of Attendance
-                </h4>
+                </h3>
                 <p
-                  className="mb-2 text-xs text-gray-500 italic"
+                  className="text-primary mb-2 text-xs italic"
                   id="attendance-desc"
                 >
-                  maximum of 10
+                  *maximum of 10
                 </p>
                 <div
                   className="flex items-center gap-4 p-4"
@@ -323,11 +336,34 @@ const BookingForm = ({
           </fieldset>
 
           {/* Submit */}
-          <div className="mt-8 flex justify-center">
+          <div className="mt-8 flex flex-col justify-center gap-4">
+            <div>
+              {!isValid ? (
+                <div
+                  role="alert"
+                  className="alert alert-soft alert-info text-accent-content bg-accent mx-auto flex w-1/2 justify-center border-0 text-center text-xs"
+                >
+                  <IoMdInformationCircle size={24} aria-hidden="true" />
+                  <span>Fill in the Form Details</span>
+                </div>
+              ) : (
+                <div
+                  role="alert"
+                  className="alert alert-soft alert-success mx-auto flex w-1/2 justify-center text-center text-xs"
+                >
+                  <IoMdInformationCircle size={24} aria-hidden="true" />
+                  <span>Success</span>
+                </div>
+              )}
+            </div>
             <button
               type="submit"
-              className="btn btn-lg btn-primary w-full md:w-1/2"
+              disabled={!isValid || loading}
+              className="btn btn-lg btn-primary mx-auto w-full md:w-5/6"
             >
+              <span
+                className={`${loading ? "loading loading-spinner loading-xs" : "hidden"}`}
+              ></span>
               Confirm Reservation
             </button>
           </div>
